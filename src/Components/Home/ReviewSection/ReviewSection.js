@@ -5,89 +5,77 @@ import Swal from 'sweetalert2';
 import ReactStars from "react-rating-stars-component";
 import { useAuthState } from 'react-firebase-hooks/auth';
 import auth from '../../../Firebase/Firebase.init';
+
 const ReviewSection = () => {
-  const [user, loading, error2] = useAuthState(auth);
-    const fetchPosts = async () => {
-        const response = await fetch('http://localhost:5000/api/review');
-        const data = await response.json();
-        return data;
-      };
-     const { data: reviews = [], isLoading, isError, error, refetch } = useQuery(['reviews'], fetchPosts);
+  const [user, loading] = useAuthState(auth);
+
+  const fetchPosts = async () => {
+    const response = await fetch('http://localhost:5000/api/review');
+    const data = await response.json();
+    return data;
+  };
+
+  const { data: reviews = [], isLoading, isError, error } = useQuery(['reviews'], fetchPosts);
 
   if (isLoading || loading) {
-    return <LoadingSpinner></LoadingSpinner>
+    return <LoadingSpinner />;
   }
 
   if (isError) {
-    return  Swal.fire({
+    Swal.fire({
       icon: 'error',
       title: 'Oops...',
       text: `${error.message}`,
       footer: '<a href="">Why do I have this issue?</a>'
-    })
-   
+    });
+    return null;
   }
 
   function formatDate(originalDateString) {
     const date = new Date(originalDateString);
-  
     const options = { year: 'numeric', month: 'long', day: '2-digit' };
-    const formattedDate = new Intl.DateTimeFormat('en-US', options).format(date);
-  
-    return formattedDate;
+    return new Intl.DateTimeFormat('en-US', options).format(date);
   }
+
   const profileImageUrl = user?.photoURL;
+
   return (
-    <div className='lg:px-32 px-8 text-center py-16'>
-  <h3 className='text-3xl font-bold'>User Reviews</h3>
-  <div className='flex items-center justify-center flex-wrap py-10'>
-    {reviews.map(items => (
-      <ul class="w-full md:w-1/2 lg:w-[350px] px-2 ms-5">
-      <li class="py-8 max-w-[300px] text-left border px-4 m-2">
-        <div class="flex items-start">
-          <img class="block h-10 w-10 max-w-full flex-shrink-0 rounded-full align-middle" src={profileImageUrl?profileImageUrl:"https://media.istockphoto.com/id/587805156/vector/profile-picture-vector-illustration.jpg?s=1024x1024&w=is&k=20&c=N14PaYcMX9dfjIQx-gOrJcAUGyYRZ0Ohkbj5lH-GkQs="} alt="" />
-    
-          <div class="ml-6">
-            <div class="flex items-center">
-            <ReactStars
-                      count={5}
-                      value={items.rating}
-                      size={24}
-                      activeColor="#ffd700"
-                    />
+    <div className="lg:px-32 px-8 text-center py-16">
+      <h3 className="text-3xl font-bold mb-10">User Reviews</h3>
+
+      {/* Grid Layout for Reviews */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        {reviews.map((items, idx) => (
+          <div key={idx} className="border rounded-lg shadow-md p-6 text-left hover:shadow-lg transition">
+            <div className="flex items-center mb-4">
+              <img
+                className="h-12 w-12 rounded-full object-cover border"
+                src={
+                  profileImageUrl
+                    ? profileImageUrl
+                    : "https://media.istockphoto.com/id/587805156/vector/profile-picture-vector-illustration.jpg?s=1024x1024"
+                }
+                alt="user profile"
+              />
+              <div className="ml-4">
+                <p className="font-bold text-gray-900">{items.name}</p>
+                <p className="text-sm text-gray-500">{formatDate(items.createdAt)}</p>
+              </div>
             </div>
-            <p class="mt-5 text-base text-gray-900">{items.comment}</p>
-            <p class="mt-5 text-sm font-bold text-gray-900">{items.name}</p>
-            <p class="mt-1 text-sm text-gray-600">{formatDate(items.createdAt)}</p>
+
+            <ReactStars
+              count={5}
+              value={items.rating}
+              size={22}
+              activeColor="#fbbf24"
+            />
+
+            <p className="mt-4 text-gray-700">{items.comment}</p>
           </div>
-        </div>
-      </li>
-    </ul>
-    ))}
-  </div>
-</div>
-  )
+        ))}
+      </div>
+    </div>
+  );
 }
 
-export default ReviewSection
-
-
-
-{/* <ul className="w-full md:w-1/2 lg:w-1/3 px-2">
-        <li className="py-8 text-center md:text-left border px-4 m-2">
-          <div className="flex flex-col md:flex-row items-center md:items-start">
-            <div className="md:ml-6">
-              <div className="flex items-center">
-                <ReactStars
-                  count={5}
-                  value={items.rating}
-                  size={24}
-                  activeColor="#ffd700"
-                />
-              </div>
-              <p className="mt-3 md:mt-5 text-base text-gray-900">{items.comment}</p>
-              <p className="mt-1 text-xs md:text-sm text-gray-600">March 01, 2022</p>
-            </div>
-          </div>
-        </li>
-      </ul> */}
+export default ReviewSection;
