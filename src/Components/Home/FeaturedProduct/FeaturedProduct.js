@@ -12,7 +12,7 @@ const FeaturedProduct = () => {
     navigate(`/tool/${id}`)
   }
     const fetchPosts = async () => {
-        const response = await fetch('https://bd-mart-manufacture-server-21nsdnrz5-devpronob.vercel.app/api/tools/featured');
+        const response = await fetch('http://localhost:5000/api/tools/featured');
         const data = await response.json();
         return data;
       };

@@ -27,6 +27,7 @@ const Register = () => {
       createUserWithEmailAndPassword(data.email, data.password);
        }
        if(error || error1){
+        console.log(error,error1)
           signInError= <p className='text-red-500'> {error?.message} || {error1?.message}</p>
         }
         if(token){

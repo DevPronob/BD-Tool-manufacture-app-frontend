@@ -10,7 +10,7 @@ const AdddReview = () => {
             name:data.name,
             rating:data.rating
           }
-          fetch('https://bd-mart-manufacture-server-21nsdnrz5-devpronob.vercel.app/api/review', {
+          fetch('http://localhost:5000/api/review', {
             method: 'POST',
             headers: {
                 'content-type': 'application/json',

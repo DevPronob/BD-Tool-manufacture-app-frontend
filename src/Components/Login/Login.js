@@ -42,6 +42,7 @@ const onSubmit = async data => {
        await updateProfile({ displayName:data.name});
    }
    if(error || error1 || error2){
+    console.log(error,error1,error2)
     signInError= <p className='text-red-500'> {error?.message} || {error1?.message}</p>
     }
     if(loading || loading1){

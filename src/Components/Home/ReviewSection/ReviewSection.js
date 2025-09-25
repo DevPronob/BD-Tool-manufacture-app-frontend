@@ -8,7 +8,7 @@ import auth from '../../../Firebase/Firebase.init';
 const ReviewSection = () => {
   const [user, loading, error2] = useAuthState(auth);
     const fetchPosts = async () => {
-        const response = await fetch('https://bd-mart-manufacture-server-21nsdnrz5-devpronob.vercel.app/api/review');
+        const response = await fetch('http://localhost:5000/api/review');
         const data = await response.json();
         return data;
       };
