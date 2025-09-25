@@ -5,7 +5,6 @@ BD_TOOL is a Drill Machine tool websit and processes involved in running the day
 ### Live Client Site [https://bd-mart-manufacture-client.vercel.app/](https://bd-mart-manufacture-client.vercel.app/)
 ### Live Server Site [https://bd-mart-manufacture-server-zeta.vercel.app/](https://bd-mart-manufacture-server-zeta.vercel.app/)
 
-
  ### features and functionality
 
 - Login,Register,Email Verification Implement
