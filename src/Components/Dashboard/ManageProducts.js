@@ -13,7 +13,7 @@ const ManageProducts = () => {
             'Content-Type': 'application/json'
         };
     
-        const response = await fetch('http://localhost:5000/api/tools', {
+        const response = await fetch('https://bd-mart-manufacture-server-zeta.vercel.app/api/tools', {
             headers: headers
         });
     
@@ -34,7 +34,7 @@ const ManageProducts = () => {
             'Content-Type': 'application/json'
         };
     
-        await fetch(`http://localhost:5000/api/tools/delete/${userId}`, {
+        await fetch(`https://bd-mart-manufacture-server-zeta.vercel.app/api/tools/delete/${userId}`, {
             method: 'DELETE',
             headers: headers
         });

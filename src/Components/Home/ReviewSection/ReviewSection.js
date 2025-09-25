@@ -10,7 +10,7 @@ const ReviewSection = () => {
   const [user, loading] = useAuthState(auth);
 
   const fetchPosts = async () => {
-    const response = await fetch('http://localhost:5000/api/review');
+    const response = await fetch('https://bd-mart-manufacture-server-zeta.vercel.app/api/review');
     const data = await response.json();
     return data;
   };

@@ -35,7 +35,7 @@ const AddTool = () => {
 
         console.log("Final Product:", product);
 
-        const saveRes = await fetch("http://localhost:5000/api/tools", {
+        const saveRes = await fetch("https://bd-mart-manufacture-server-zeta.vercel.app/api/tools", {
           method: "POST",
           headers: {
             "content-type": "application/json",

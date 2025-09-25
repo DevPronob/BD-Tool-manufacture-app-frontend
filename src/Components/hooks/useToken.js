@@ -7,7 +7,7 @@ const useToken =user =>{
         const currentUser = {email: email};
         if(email){
             if(email){
-                fetch(`http://localhost:5000/api/user`, {
+                fetch(`https://bd-mart-manufacture-server-zeta.vercel.app/api/user`, {
                     method:'POST',
                     headers: {
                         'content-type': 'application/json'

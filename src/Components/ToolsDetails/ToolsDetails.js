@@ -18,7 +18,7 @@ const ToolsDetails = () => {
     console.log(open)
     console.log(id,"id")
     const fetchProductById = async (id) => {
-        const response = await fetch(`http://localhost:5000/api/tools/${id}`);
+        const response = await fetch(`https://bd-mart-manufacture-server-zeta.vercel.app/api/tools/${id}`);
         const data = await response.json();
         return data;
       };
@@ -28,7 +28,7 @@ const ToolsDetails = () => {
       );
 
       const createPostMutation = useMutation(async (postData) => {
-        const response = await fetch('http://localhost:5000/api/bookings', {
+        const response = await fetch('https://bd-mart-manufacture-server-zeta.vercel.app/api/bookings', {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',

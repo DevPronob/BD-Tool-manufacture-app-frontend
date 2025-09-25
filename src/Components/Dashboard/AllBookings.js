@@ -6,7 +6,7 @@ import Swal from 'sweetalert2';
 
 const AllBookings = () => {
   const fetchPosts = async () => {
-    const url = 'http://localhost:5000/api/bookings';
+    const url = 'https://bd-mart-manufacture-server-zeta.vercel.app/api/bookings';
     const headers = new Headers({
       'Content-Type': 'application/json',
         authorization: `Bearer ${localStorage.getItem('accessToken')}`,

@@ -8,7 +8,7 @@ import Footer from '../../Shared/Footer/Footer'
 const ToolList = () => {
     const navigate =useNavigate()
     const fetchPosts = async () => {
-        const response = await fetch('http://localhost:5000/api/tools');
+        const response = await fetch('https://bd-mart-manufacture-server-zeta.vercel.app/api/tools');
         const data = await response.json();
         return data;
       };
